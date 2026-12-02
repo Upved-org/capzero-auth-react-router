@@ -22,3 +22,7 @@ https://localhost:3000 {
   reverse_proxy 127.0.0.1:3100
 }
 ```
+
+## Add to an existing application
+
+Add the resource and account routes listed in app/routes.ts to your framework configuration. Retain the loaders and actions in app/routes that check each incoming Request and forward the response’s cookie or redirect headers. Keep the server dependency and secret outside client modules.
