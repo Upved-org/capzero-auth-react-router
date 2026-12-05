@@ -14,7 +14,7 @@
     "start": "react-router-serve ./build/server/index.js"
   },
   "dependencies": {
-    "capzero-auth-express": "https://codeload.github.com/Upved-org/capzero-auth-express/tar.gz/a6e09d9ec0bc68f790fdc3f3febc018f4e47b2fa",
+    "capzero-auth-express": "https://codeload.github.com/Upved-org/capzero-auth-express/tar.gz/88e352094398fcc9e575093ef9f849be7b4a16f9",
     "@react-router/dev": "8.5.3",
     "@react-router/node": "8.5.3",
     "@react-router/serve": "8.5.3",
