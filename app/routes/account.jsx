@@ -1,4 +1,8 @@
-import { useLoaderData } from "react-router";
+import {
+  isRouteErrorResponse,
+  useLoaderData,
+  useRouteError,
+} from "react-router";
 import { sessionIdentity } from "capzero-auth-express";
 export async function loader({ request }) {
   const customer = await sessionIdentity(request);
@@ -20,6 +24,28 @@ export default function Account() {
       </form>
       <form method="post" action="/logout">
         <button>Sign out</button>
+      </form>
+    </main>
+  );
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+  if (!isRouteErrorResponse(error) || error.status !== 401)
+    return (
+      <main>
+        <h1>Account unavailable</h1>
+        <p>Try again after the service recovers.</p>
+      </main>
+    );
+  return (
+    <main>
+      <h1>Access denied</h1>
+      <form action="/refresh" method="post">
+        <button>Refresh session</button>
+      </form>
+      <form action="/login" method="post">
+        <button>Sign in again</button>
       </form>
     </main>
   );
