@@ -31,7 +31,13 @@ export default function Account() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
-  if (!isRouteErrorResponse(error) || error.status !== 401) throw error;
+  if (!isRouteErrorResponse(error) || error.status !== 401)
+    return (
+      <main>
+        <h1>Account unavailable</h1>
+        <p>Try again after the service recovers.</p>
+      </main>
+    );
   return (
     <main>
       <h1>Access denied</h1>
